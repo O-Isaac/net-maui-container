@@ -1,0 +1,36 @@
+{
+    "name": ".NET MAUI Devcontainer",
+    "image": "mcr.microsoft.com/dotnet/sdk:9.0",
+    "features": {
+        "ghcr.io/devcontainers/features/powershell:1": {
+            "version": "latest"
+        },
+        "ghcr.io/devcontainers/features/common-utils:2": {},
+        "ghcr.io/devcontainers/features/dotnet:2": {
+            "version": "9.0",
+            "dotnetRuntimeVersions": "9.0",
+            "aspNetCoreRuntimeVersions": "9.0"
+        },
+        "ghcr.io/devcontainers/features/android-commandlinetools:1": {
+            "version": "latest"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-dotnettools.csdevkit",
+                "ms-dotnettools.dotnet-maui"
+            ]
+        }
+    },
+    "postCreateCommand": "dotnet workload install maui-android",
+    "hostRequirements": {
+        "memory": "8gb",
+        "cpus": 4
+    },
+    "remoteEnv": {
+        "DOTNET_MULTILEVEL_LOOKUP": "0",
+        "TARGET": "net9.0",
+        "ANDROID_SDK_ROOT": "/usr/local/android-sdk"
+    }
+}
